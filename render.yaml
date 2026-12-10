@@ -1,0 +1,23 @@
+# Render blueprint for SAMIA.COM (free tier)
+# Deploy: push this repo to GitHub, then in Render Dashboard ->
+# "New +" -> "Blueprint" -> pick the repo. Render reads this file.
+# Free tier sleeps after ~15 min idle; first load after sleep is slow.
+# Live URL after deploy: https://samia-com.onrender.com
+services:
+  - type: web
+    name: samia-com
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Permanent database: set DATABASE_URL to a Neon Postgres connection
+      # string (Dashboard -> Environment). When it is set the app uses
+      # Neon and data survives restarts/redeploys; when it is empty the
+      # app falls back to a local SQLite file (lost on redeploy on the
+      # free tier). The connection string holds a password, so it is
+      # marked sync: false and must never be committed.
+      - key: DATABASE_URL
+        sync: false
